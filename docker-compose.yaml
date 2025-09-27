@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    container_name: app
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build-stage
+    entrypoint: /app
+    environment:
+      ADDR: ":8080"
+      LOG_LEVEL: DEBUG
+    healthcheck:
+      test: curl --fail localhost:8080/health || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 2s
+    ports:
+    - "8080:8080"
+    # develop:
+    #   watch:
+    #   - action: rebuild
+    #     files:
+    #     - ./**/*.go
+    #     - ./go.mod
+    #     - ./go.sum

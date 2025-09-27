@@ -1,0 +1,11 @@
+*
+
+# Module files
+!go.mod
+!go.sum
+
+# Go files
+!cmd/
+!configs/
+!internal/
+!pkg/
